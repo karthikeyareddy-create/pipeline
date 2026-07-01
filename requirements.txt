@@ -1,0 +1,24 @@
+# Hey-Tara wake word pipelines — Python requirements
+#
+# Install:   pip install -r requirements.txt
+# (System deps, install separately on Linux:  sudo apt-get install libportaudio2 ffmpeg)
+#
+# Tested versions are pinned with >= (upgrade-friendly); exact tested build in comments.
+
+# --- Core: required by BOTH pipeline.py and denoiser-dsp.py ---
+numpy>=1.26            # tested 1.26.4
+sounddevice>=0.5       # microphone capture (needs system libportaudio2)
+soundfile>=0.12        # writing detection .wav clips              (tested 0.14.0)
+torch>=2.1             # Silero VAD + torchaudio mel frontend      (tested 2.12.1)
+torchaudio>=2.1        # log-mel spectrogram frontend              (tested 2.11.0)
+ai-edge-litert>=1.0    # LiteRT runtime to run the .tflite model   (tested 2.1.5)
+
+# --- Optional: ONLY needed for pipeline.py's DeepFilterNet denoiser ---
+# denoiser-dsp.py needs NOTHING beyond the core (its denoiser is pure NumPy).
+# pipeline.py auto-falls back to no-denoise if these are missing.
+# Uncomment to enable DeepFilterNet:
+# deepfilternet>=0.5   # tested 0.5.6
+# soxr>=0.3            # streaming resampler for DFN (48k<->16k)    (tested 1.1.0)
+
+# Note: Silero VAD is fetched via torch.hub on first run (needs internet once);
+# no pip package required. Response-clip playback uses ffplay (from ffmpeg).
